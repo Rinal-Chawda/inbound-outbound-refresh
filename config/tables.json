@@ -1,0 +1,108 @@
+{
+  "app_settings": {
+    "name": "InboundOutbound_Manager",
+    "log_level": "INFO",
+    "rotation_days": 30
+  },
+  "database": {
+    "type": "SQLServer",
+    "inbound": {
+      "server": "localhost",
+      "db": "padportal"
+    },
+    "outbound": {
+      "server": "localhost",
+      "db": "OutboundReportingHub"
+    }
+  },
+  "tables": [
+    {
+      "name": "bkpdtl",
+      "source_schema": "dbo",
+      "destination_schema": "dbo",
+      "refresh_type": "full",
+      "enabled": true,
+      "columns": [
+        "BKP_Type", "BKP_Status", "BKP_Date", "BKP_Month", "BKP_Year",
+        "BKP_Name", "Address1", "Address2", "Address3", "District",
+        "City_id", "City", "State_id", "State", "Pincode",
+        "Rent_Contribution", "Centre_PAD", "Ref_No", "bkp_ctakeid"
+      ]
+    },
+    {
+      "name": "Caretaker",
+      "source_schema": "dbo",
+      "destination_schema": "dbo",
+      "refresh_type": "full",
+      "enabled": true,
+      "columns": [
+        "paracid", "id", "aadhaarNumber", "personName", "gender",
+        "lokikDob", "alokikDob", "status", "niwasiType", "mobile", "version"
+      ]
+    },
+    {
+      "name": "CaretakerAadhar",
+      "source_schema": "dbo",
+      "destination_schema": "dbo",
+      "refresh_type": "full",
+      "enabled": false,
+      "columns": []
+    },    
+    {
+      "name": "CenterCensus",
+      "source_schema": "dbo",
+      "destination_schema": "dbo",
+      "refresh_type": "full",
+      "enabled": false,
+      "columns": []
+    },
+    {
+      "name": "Location",
+      "source_schema": "dbo",
+      "destination_schema": "dbo",
+      "refresh_type": "incremental",
+      "enabled": false,
+      "columns": [],
+      "primary_key_columns": ["location_id"],
+      "last_modified_column": "last_modified_on",
+      "soft_delete_column": "is_deleted"
+    },
+    {
+      "name": "Aadhar",
+      "source_schema": "dbo",
+      "destination_schema": "dbo",
+      "refresh_type": "incremental",
+      "enabled": false,
+      "columns": [],
+      "primary_key_columns": ["aadhaar_id"],
+      "last_modified_column": "last_modified_on",
+      "soft_delete_column": "is_deleted"
+    },
+    {
+      "name": "AddressChange",
+      "source_schema": "dbo",
+      "destination_schema": "dbo",
+      "refresh_type": "incremental",
+      "enabled": false,
+      "columns": [
+        "ac_trno", "t_form_date", "branch_padno", "paracid", "cname",
+        "add1", "add2", "add3", "city", "place", "pin",
+        "AddressLastModifiedOn", "StatusLastModifiedOn", "is_deleted"
+      ],
+      "primary_key_columns": ["ac_trno"],
+      "last_modified_column": "AddressLastModifiedOn",
+      "soft_delete_column": "is_deleted"
+    },
+    {
+      "name": "LBLY",
+      "source_schema": "dbo",
+      "destination_schema": "dbo",
+      "refresh_type": "incremental",
+      "enabled": false,
+      "columns": [],
+      "primary_key_columns": ["lbly_id"],
+      "last_modified_column": "last_modified_on",
+      "soft_delete_column": "is_deleted"
+    }
+  ]
+}
